@@ -1,29 +1,37 @@
 #!/usr/bin/env python3
-"""Couverture de Reel Instagram Immobilier International (1080x1920).
-Usage: python3 make_cover.py photo.jpg "CATÉGORIE" "Nom du bien" "ligne de faits (ou vide)" sortie.jpg
-Chrome headless requis (google-chrome ou chromium). Contenu au centre (la grille recadre en 3:4)."""
+"""Couverture de Reel Instagram Immobilier International, style écran d'ouverture (1080x1920). VALIDÉE par Karim le 29/11/2026.
+Logo en haut (petit), titre au centre, barre de faits en bas (facultative). Contenu au centre : la grille recadre en 3:4.
+Usage: python3 make_cover.py photo.jpg "Titre" "Sous-titre (lieu)" "LIGNE 3 (À VENDRE)" "84 m²|HABITABLES;2|CHAMBRES;3e|ÉTAGE" sortie.jpg
+La barre est facultative : passer "" pour ne pas en mettre. Chrome headless requis."""
 import sys, os, shutil, subprocess, html, tempfile
 from PIL import Image
-photo, cat, title, sub, out = sys.argv[1:6]
+photo, t1, t2, t3, bar, out = sys.argv[1:7]
 here = os.path.dirname(os.path.abspath(__file__))
 d = tempfile.mkdtemp()
-for f in ('Cardo-Regular.ttf', 'Montserrat.ttf'): shutil.copy(os.path.join(here, f), d)
+for f in ('Cardo-Regular.ttf', 'Cardo-Italic.ttf', 'Montserrat.ttf'): shutil.copy(os.path.join(here, f), d)
 shutil.copy(photo, os.path.join(d, 'bg.jpg'))
 e = html.escape
-s = f'''<html><head><meta charset="utf-8"><style>@font-face{{font-family:C;src:url(Cardo-Regular.ttf)}}@font-face{{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}}
+cells = ''.join(f'<div class=c><span class=n>{e(a)}</span><span class=u>{e(b)}</span></div>' for a, b in (x.split('|') for x in bar.split(';') if x))
+barhtml = f'<div class=bar>{cells}</div>' if cells else ''
+s = f'''<html><head><meta charset="utf-8"><style>@font-face{{font-family:C;src:url(Cardo-Regular.ttf)}}@font-face{{font-family:CI;src:url(Cardo-Italic.ttf)}}@font-face{{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;height:1920px;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),url(bg.jpg) center/cover;display:flex;align-items:center;justify-content:center;color:#F6F1E6;text-align:center}}
-.p{{width:900px;padding:22px;background:rgba(14,12,10,.74)}}
-.f{{border:2px solid rgba(246,241,230,.85);padding:62px 30px 58px;display:flex;flex-direction:column;align-items:center}}
-.a{{font-family:M;font-weight:500;font-size:24px;letter-spacing:.42em;margin-right:-.42em;border-bottom:2px solid #C9A96E;padding-bottom:13px;margin-bottom:16px}}
-.b{{font-family:C;font-size:92px;letter-spacing:.15em;margin-right:-.15em;line-height:1}}
-.d{{font-family:M;font-weight:500;font-size:26px;letter-spacing:.6em;margin-right:-.6em;margin-top:16px}}
-.l{{width:80px;height:3px;background:#C9A96E;margin:50px 0 38px}}
-.k{{font-family:M;font-weight:600;font-size:26px;letter-spacing:.3em;margin-right:-.3em;color:#C9A96E}}
-.t{{font-family:C;font-size:84px;line-height:1.08;margin-top:22px}}
-.s{{font-family:M;font-weight:500;font-size:24px;letter-spacing:.22em;margin-right:-.22em;color:#E8E1D3;margin-top:26px}}
-</style></head><body><div class=p><div class=f><span class=a>IMMO-MAROC.COM</span><span class=b>IMMOBILIER</span><span class=d>INTERNATIONAL</span>
-<div class=l></div><div class=k>{e(cat)}</div><div class=t>{e(title)}</div>{('<div class=s>'+e(sub)+'</div>') if sub else ''}</div></div></body></html>'''
+body{{width:1080px;height:1920px;position:relative;color:#F6F1E6;text-align:center;overflow:hidden;background:linear-gradient(180deg,rgba(10,9,8,.62) 0%,rgba(10,9,8,.5) 28%,rgba(10,9,8,.5) 58%,rgba(10,9,8,.78) 100%),url(bg.jpg) center/cover}}
+.logo{{position:absolute;top:330px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 14px rgba(0,0,0,.55)}}
+.a{{font-family:M;font-weight:500;font-size:17px;letter-spacing:.42em;margin-right:-.42em;border-bottom:1.5px solid #C9A96E;padding-bottom:9px;margin-bottom:11px}}
+.b{{font-family:C;font-size:54px;letter-spacing:.15em;margin-right:-.15em;line-height:1}}
+.d{{font-family:M;font-weight:500;font-size:17px;letter-spacing:.6em;margin-right:-.6em;margin-top:10px}}
+.title{{position:absolute;top:720px;left:60px;right:60px;text-shadow:0 2px 6px rgba(0,0,0,.55),0 4px 30px rgba(0,0,0,.7)}}
+.t1{{font-family:C;font-size:128px;line-height:1.05}}
+.t2{{font-family:CI;font-size:60px;margin-top:14px}}
+.t3{{font-family:M;font-weight:600;font-size:28px;letter-spacing:.42em;margin-right:-.42em;margin-top:44px}}
+.bar{{position:absolute;top:1400px;left:90px;right:90px;background:rgba(24,21,18,.8);display:flex;justify-content:space-around;padding:30px 20px 26px}}
+.c{{display:flex;flex-direction:column;align-items:center}}
+.n{{font-family:C;font-size:66px;line-height:1}}
+.u{{font-family:M;font-weight:500;font-size:20px;letter-spacing:.3em;margin-right:-.3em;margin-top:12px}}
+</style></head><body>
+<div class=logo><span class=a>IMMO-MAROC.COM</span><span class=b>IMMOBILIER</span><span class=d>INTERNATIONAL</span></div>
+<div class=title><div class=t1>{e(t1)}</div><div class=t2>{e(t2)}</div><div class=t3>{e(t3)}</div></div>{barhtml}
+</body></html>'''
 open(os.path.join(d, 'c.html'), 'w').write(s)
 chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
 png = os.path.join(d, 'c.png')
