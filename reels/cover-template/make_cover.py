@@ -5,7 +5,11 @@ Usage: python3 make_cover.py photo.jpg "Titre" "Sous-titre (lieu)" "LIGNE 3 (À 
 La barre est facultative : passer "" pour ne pas en mettre. Chrome headless requis."""
 import sys, os, shutil, subprocess, html, tempfile
 from PIL import Image
-photo, t1, t2, t3, bar, out = sys.argv[1:7]
+a = sys.argv[1:]
+if len(a) == 5:  # ancien appel : photo CATÉGORIE titre faits sortie
+    photo, t3, t1, t2, out = a; bar = ''
+else:
+    photo, t1, t2, t3, bar, out = a[:6]
 here = os.path.dirname(os.path.abspath(__file__))
 d = tempfile.mkdtemp()
 for f in ('Cardo-Regular.ttf', 'Cardo-Italic.ttf', 'Montserrat.ttf'): shutil.copy(os.path.join(here, f), d)
