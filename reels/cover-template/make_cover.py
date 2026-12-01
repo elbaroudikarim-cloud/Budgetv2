@@ -15,14 +15,16 @@ d = tempfile.mkdtemp()
 for f in ('Cardo-Regular.ttf', 'Cardo-Italic.ttf', 'Montserrat.ttf'): shutil.copy(os.path.join(here, f), d)
 shutil.copy(photo, os.path.join(d, 'bg.jpg'))
 e = html.escape
+L1 = ''.join(f'<i>{c}</i>' for c in 'IMMOBILIER')
+L2 = ''.join(f'<i>{c}</i>' for c in 'INTERNATIONAL')
 cells = ''.join(f'<div class=c><span class=n>{e(a)}</span><span class=u>{e(b)}</span></div>' for a, b in (x.split('|') for x in bar.split(';') if x))
 barhtml = f'<div class=bar>{cells}</div>' if cells else ''
 s = f'''<html><head><meta charset="utf-8"><style>@font-face{{font-family:C;src:url(Cardo-Regular.ttf)}}@font-face{{font-family:CI;src:url(Cardo-Italic.ttf)}}@font-face{{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}}
-*{{margin:0;padding:0;box-sizing:border-box}}
+*{{margin:0;padding:0;box-sizing:border-box}}i{{font-style:normal}}
 body{{width:1080px;height:1920px;position:relative;color:#F6F1E6;text-align:center;overflow:hidden;background:linear-gradient(180deg,rgba(10,9,8,.62) 0%,rgba(10,9,8,.5) 28%,rgba(10,9,8,.5) 58%,rgba(10,9,8,.78) 100%),url(bg.jpg) center/cover}}
 .logo{{position:absolute;top:300px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 14px rgba(0,0,0,.6)}}
-.b{{font-family:C;font-size:86px;letter-spacing:.2em;margin-right:-.2em;line-height:1}}
-.d{{font-family:M;font-weight:300;font-size:36px;letter-spacing:.62em;margin-right:-.62em;margin-top:16px}}
+.b{{font-family:C;font-size:104px;width:780px;display:flex;justify-content:space-between;line-height:1}}
+.d{{font-family:M;font-weight:400;font-size:58px;width:780px;display:flex;justify-content:space-between;margin-top:18px;line-height:1}}
 .rl{{width:110px;height:3px;background:#C8453B;margin:30px 0 24px}}
 .f{{font-family:M;font-weight:500;font-size:20px;letter-spacing:.2em;margin-right:-.2em}}
 .s{{font-family:M;font-weight:400;font-size:19px;letter-spacing:.5em;margin-right:-.5em;margin-top:22px;opacity:.9}}
@@ -35,7 +37,7 @@ body{{width:1080px;height:1920px;position:relative;color:#F6F1E6;text-align:cent
 .n{{font-family:C;font-size:66px;line-height:1}}
 .u{{font-family:M;font-weight:500;font-size:20px;letter-spacing:.3em;margin-right:-.3em;margin-top:12px}}
 </style></head><body>
-<div class=logo><span class=b>IMMOBILIER</span><span class=d>INTERNATIONAL</span><span class=rl></span><span class=f>MAISON FONDÉE EN 2001 · MARRAKECH</span><span class=s>IMMO-MAROC.COM</span></div>
+<div class=logo><span class=b>{L1}</span><span class=d>{L2}</span><span class=rl></span><span class=f>MAISON FONDÉE EN 2001 · MARRAKECH</span><span class=s>IMMO-MAROC.COM</span></div>
 <div class=title><div class=t1>{e(t1)}</div><div class=t2>{e(t2)}</div><div class=t3>{e(t3)}</div></div>{barhtml}
 </body></html>'''
 open(os.path.join(d, 'c.html'), 'w').write(s)
