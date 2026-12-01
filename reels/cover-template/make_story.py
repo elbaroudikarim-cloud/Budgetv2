@@ -17,8 +17,8 @@ s = f'''<html><head><meta charset="utf-8"><style>@font-face{{font-family:C;src:u
 *{{margin:0;padding:0;box-sizing:border-box}}i{{font-style:normal}}
 body{{width:1080px;height:1920px;position:relative;color:#F6F1E6;text-align:center;overflow:hidden;background:linear-gradient(180deg,rgba(10,9,8,.62) 0%,rgba(10,9,8,.42) 30%,rgba(10,9,8,.5) 60%,rgba(10,9,8,.85) 100%),url(bg.jpg) center/cover}}
 .logo{{position:absolute;top:230px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 14px rgba(0,0,0,.6)}}
-.b{{font-family:C;font-size:104px;width:780px;display:flex;justify-content:space-between;line-height:1}}
-.d{{font-family:M;font-weight:400;font-size:58px;width:780px;display:flex;justify-content:space-between;margin-top:18px;line-height:1}}
+.b{{font-family:C;font-size:86px;width:700px;display:flex;justify-content:space-between;line-height:1}}
+.d{{font-family:M;font-weight:400;font-size:52px;width:700px;display:flex;justify-content:space-between;margin-top:18px;line-height:1}}
 .rl{{width:110px;height:3px;background:#C8453B;margin:30px 0 24px}}
 .f{{font-family:M;font-weight:500;font-size:20px;letter-spacing:.2em;margin-right:-.2em}}
 .s{{font-family:M;font-weight:400;font-size:19px;letter-spacing:.5em;margin-right:-.5em;margin-top:22px;opacity:.9}}
