@@ -14,10 +14,12 @@ cells = ''.join(f'<div class=c><span class=n>{e(a)}</span><span class=u>{e(b)}</
 s = f'''<html><head><meta charset="utf-8"><style>@font-face{{font-family:C;src:url(Cardo-Regular.ttf)}}@font-face{{font-family:CI;src:url(Cardo-Italic.ttf)}}@font-face{{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;height:1920px;position:relative;color:#F6F1E6;text-align:center;overflow:hidden;background:linear-gradient(180deg,rgba(10,9,8,.62) 0%,rgba(10,9,8,.42) 30%,rgba(10,9,8,.5) 60%,rgba(10,9,8,.85) 100%),url(bg.jpg) center/cover}}
-.logo{{position:absolute;top:260px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 14px rgba(0,0,0,.55)}}
-.a{{font-family:M;font-weight:500;font-size:17px;letter-spacing:.42em;margin-right:-.42em;border-bottom:1.5px solid #C9A96E;padding-bottom:9px;margin-bottom:11px}}
-.b{{font-family:C;font-size:54px;letter-spacing:.15em;margin-right:-.15em;line-height:1}}
-.d{{font-family:M;font-weight:500;font-size:17px;letter-spacing:.6em;margin-right:-.6em;margin-top:10px}}
+.logo{{position:absolute;top:230px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 14px rgba(0,0,0,.6)}}
+.b{{font-family:C;font-size:86px;letter-spacing:.2em;margin-right:-.2em;line-height:1}}
+.d{{font-family:M;font-weight:300;font-size:36px;letter-spacing:.62em;margin-right:-.62em;margin-top:16px}}
+.rl{{width:110px;height:3px;background:#C8453B;margin:30px 0 24px}}
+.f{{font-family:M;font-weight:500;font-size:20px;letter-spacing:.2em;margin-right:-.2em}}
+.s{{font-family:M;font-weight:400;font-size:19px;letter-spacing:.5em;margin-right:-.5em;margin-top:22px;opacity:.9}}
 .title{{position:absolute;top:620px;left:60px;right:60px;text-shadow:0 2px 6px rgba(0,0,0,.55),0 4px 30px rgba(0,0,0,.7)}}
 .t1{{font-family:C;font-size:112px;line-height:1.05}}
 .t2{{font-family:CI;font-size:56px;margin-top:14px}}
@@ -30,7 +32,7 @@ body{{width:1080px;height:1920px;position:relative;color:#F6F1E6;text-align:cent
 .ct{{position:absolute;top:1480px;left:90px;right:90px;border-top:1.5px solid #C9A96E;padding-top:26px;font-family:M;font-weight:500;font-size:27px;letter-spacing:.12em;line-height:1.7;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
 .ct b{{font-weight:700;color:#E4CC9A}}
 </style></head><body>
-<div class=logo><span class=a>IMMO-MAROC.COM</span><span class=b>IMMOBILIER</span><span class=d>INTERNATIONAL</span></div>
+<div class=logo><span class=b>IMMOBILIER</span><span class=d>INTERNATIONAL</span><span class=rl></span><span class=f>MAISON FONDÉE EN 2001 · MARRAKECH</span><span class=s>IMMO-MAROC.COM</span></div>
 <div class=title><div class=t1>{e(t1)}</div><div class=t2>{e(t2)}</div><div class=t3>{e(t3)}</div></div>
 <div class=bar>{cells}</div>
 <div class=prix>{e(prix)}</div>
