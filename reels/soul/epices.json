@@ -1,0 +1,53 @@
+{
+ "header": "COULEURS DE MARRAKECH",
+ "music": "music.wav",
+ "credit": "Images Sofia Kostrikis",
+ "plans": [
+  {
+   "src": "/mnt/user-data/uploads/MVI_8915_2.mp4",
+   "ss": 0.5,
+   "dur": 3.4,
+   "text": "Les épices",
+   "title": true,
+   "z": [
+    1.0,
+    1.04
+   ]
+  },
+  {
+   "src": "/mnt/user-data/uploads/MVI_8915_2.mp4",
+   "ss": 5.0,
+   "dur": 3.2,
+   "text": "Rouge, ocre, jaune :|la couleur en cônes de poudre",
+   "z": [
+    1.0,
+    1.04
+   ]
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/01-couleurs-epices.jpg",
+   "dur": 2.8,
+   "text": "Au souk, elle se vend au poids"
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/02-couleurs-epices-bleu.jpg",
+   "dur": 2.8,
+   "text": "Chaque étal est une palette"
+  },
+  {
+   "src": "/mnt/user-data/uploads/MVI_8915_2.mp4",
+   "ss": 11.0,
+   "dur": 3.0,
+   "text": "Des couleurs que l'on retrouve|ensuite dans la maison",
+   "z": [
+    1.04,
+    1.0
+   ]
+  }
+ ],
+ "end": {
+  "src": "src/Reel-Couleurs-de-Marrakech/01-couleurs-epices.jpg",
+  "dur": 3.4,
+  "cx": 0.5
+ }
+}
