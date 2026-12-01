@@ -11,10 +11,11 @@ W, H, FPS, XF = 1080, 1920, 30, 0.5
 NX = int(XF * FPS)
 FD = '/home/claude/budgetv2/reels/cover-template/'
 cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
+XF = cfg.get('xf', XF); NX = int(XF * FPS); K = cfg.get('scale', 1.0)
 INK = (15, 13, 11)
 GOLD = (201, 169, 110, 255); WHITE = (246, 241, 230, 255); RED = (200, 69, 59, 255)
 def F(n, s, wt=None):
-    f = ImageFont.truetype(FD + n, s)
+    f = ImageFont.truetype(FD + n, int(s * K))
     if n == 'Montserrat.ttf': f.set_variation_by_axes([wt or 500])
     return f
 CR, CI, MO = 'Cardo-Regular.ttf', 'Cardo-Italic.ttf', 'Montserrat.ttf'
@@ -40,29 +41,31 @@ def ease(x): x = max(0, min(1, x)); return x * x * (3 - 2 * x)
 def header():
     im = L(); d = ImageDraw.Draw(im)
     spaced(d, 150, cfg.get('header', cfg['series']).upper(), F(MO, 22, 600), 7, WHITE)
-    spaced(d, 186, cfg.get('header_sub', 'MARRAKECH · LA MÉDINA'), F(MO, 16, 600), 5, GOLD)
+    spaced(d, 150 + int(38 * K), cfg.get('header_sub', 'MARRAKECH · LA MÉDINA'), F(MO, 16, 600), 5, GOLD)
     return arr(shadow(im))
 HEAD = header()
 
 def title_layers(p):
     im = L(); d = ImageDraw.Draw(im)
     spaced(d, 790, 'IMMOBILIER INTERNATIONAL', F(MO, 22, 600), 7, WHITE)
-    centered(d, 830, p.get('big', cfg['series']), F(CR, 92), WHITE)
-    centered(d, 945, p['text'], F(CI, 54), WHITE)
-    d.rectangle([W / 2 - 30, 1032, W / 2 + 30, 1033], fill=GOLD)
+    bs = 92
+    while ImageDraw.Draw(L()).textlength(p.get('big', cfg['series']), font=F(CR, bs)) > 960: bs -= 2
+    centered(d, 840, p.get('big', cfg['series']), F(CR, bs), WHITE)
+    centered(d, 840 + int(118 * K), p['text'], F(CI, 54), WHITE)
+    d.rectangle([W / 2 - 30, 840 + int(205 * K), W / 2 + 30, 840 + int(205 * K) + 1], fill=GOLD)
     return [arr(shadow(im))]
 def edito_layers(p):
     lines = p['text'].split('|'); out = []
-    f = F(CI, 62); y0 = 1250 - len(lines) * 37
+    f = F(CI, 62); lh = int(76 * K); y0 = 1250 - len(lines) * lh // 2
     im = L(); d = ImageDraw.Draw(im); d.rectangle([W / 2 - 30, y0 - 40, W / 2 + 30, y0 - 39], fill=GOLD); out.append(arr(shadow(im)))
     for i, l in enumerate(lines):
-        im = L(); d = ImageDraw.Draw(im); centered(d, y0 + i * 76, l, f, WHITE); out.append(arr(shadow(im)))
+        im = L(); d = ImageDraw.Draw(im); centered(d, y0 + i * lh, l, f, WHITE); out.append(arr(shadow(im)))
     return out
 def label_layers(p):
-    lab, ph = p['text'].split('|', 1); lines = ph.split('|'); f = F(CI, 60); y0 = 1270 - len(lines) * 36
+    lab, ph = p['text'].split('|', 1); lines = ph.split('|'); f = F(CI, 60); lh = int(74 * K); y0 = 1250 - len(lines) * lh // 2
     im = L(); d = ImageDraw.Draw(im)
-    spaced(d, y0 - 72, lab.upper(), F(MO, 23, 700), 6, (228, 204, 154, 255)); d.rectangle([W / 2 - 30, y0 - 28, W / 2 + 30, y0 - 27], fill=GOLD)
-    for i, l in enumerate(lines): centered(d, y0 + i * 74, l, f, WHITE)
+    spaced(d, y0 - int(80 * K), lab.upper(), F(MO, 23, 700), 7, (228, 204, 154, 255)); d.rectangle([W / 2 - 34, y0 - int(30 * K), W / 2 + 34, y0 - int(30 * K) + 1], fill=GOLD)
+    for i, l in enumerate(lines): centered(d, y0 + i * lh, l, f, WHITE)
     return [arr(shadow(im))]
 def chapter_layers(p):
     num, name = p['text'].split('|')[0], p['text'].split('|')[1]; sub = p['text'].split('|')[2] if p['text'].count('|') > 1 else ''
@@ -105,23 +108,27 @@ def map_frames(p, n):
         f = comp(f, txt, ease(t / 0.6)); f = comp(f, t2, ease((t - 0.5) / 0.6)); f = comp(f, t3, ease((t - 1.6) / 0.6))
         yield f
 
+def F0(n, s, wt=None):
+    f = ImageFont.truetype(FD + n, int(s * 1.1))
+    if n == 'Montserrat.ttf': f.set_variation_by_axes([wt or 500])
+    return f
 def end_frames(p, n):
     im = L(); d = ImageDraw.Draw(im)
-    centered(d, 560, cfg.get('end_title', cfg['series']), F(CI, 76), WHITE)
-    centered(d, 660, p.get('text', ''), F(CI, 40), (246, 241, 230, 220))
-    d.rectangle([W / 2 - 30, 740, W / 2 + 30, 741], fill=GOLD)
-    b, s = F(CR, 86), F(MO, 52, 500)
+    centered(d, 560, cfg.get('end_title', cfg['series']), F0(CI, 76), WHITE)
+    centered(d, 668, p.get('text', ''), F0(CI, 40), (246, 241, 230, 220))
+    d.rectangle([W / 2 - 30, 750, W / 2 + 30, 751], fill=GOLD)
+    b, s = F0(CR, 86), F0(MO, 52, 500)
     def just(y, txt, font, width):
         ws = [d.textlength(c, font=font) for c in txt]; sp = (width - sum(ws)) / (len(txt) - 1); x = W / 2 - width / 2
         for c, w in zip(txt, ws): d.text((x, y), c, font=font, fill=WHITE); x += w + sp
-    just(820, 'IMMOBILIER', b, 640); just(926, 'INTERNATIONAL', s, 640)
-    d.rectangle([W / 2 - 50, 1018, W / 2 + 50, 1020], fill=RED)
-    spaced(d, 1046, cfg.get('sign', 'MAISON FONDÉE EN 2001 · MARRAKECH'), F(MO, 20, 500), 5, WHITE)
-    centered(d, 1140, 'WhatsApp +212 6 69 29 02 90', F(CR, 44), WHITE)
-    centered(d, 1205, 'contact@immo-maroc.com', F(CI, 34), (246, 241, 230, 220))
-    spaced(d, 1270, 'IMMO-MAROC.COM', F(MO, 22, 600), 9, GOLD)
-    if cfg.get('end_note'): centered(d, 1380, cfg['end_note'], F(CI, 34), (246, 241, 230, 220))
-    if cfg.get('credit'): spaced(d, 1560, cfg['credit'], F(MO, 18, 500), 3, (246, 241, 230, 190))
+    just(820, 'IMMOBILIER', b, 700); just(930, 'INTERNATIONAL', s, 700)
+    d.rectangle([W / 2 - 50, 1028, W / 2 + 50, 1030], fill=RED)
+    spaced(d, 1058, cfg.get('sign', 'MAISON FONDÉE EN 2001 · MARRAKECH'), F0(MO, 20, 500), 5, WHITE)
+    centered(d, 1160, 'WhatsApp +212 6 69 29 02 90', F0(CR, 44), WHITE)
+    centered(d, 1230, 'contact@immo-maroc.com', F0(CI, 34), (246, 241, 230, 220))
+    spaced(d, 1300, 'IMMO-MAROC.COM', F0(MO, 22, 600), 9, GOLD)
+    if cfg.get('end_note'): centered(d, 1380, cfg['end_note'], F0(CI, 34), (246, 241, 230, 220))
+    if cfg.get('credit'): spaced(d, 1560, cfg['credit'], F0(MO, 18, 500), 3, (246, 241, 230, 190))
     lay = arr(im)
     for i in range(n):
         f = np.full((H, W, 3), INK[::-1], np.float32); yield comp(f, lay, ease((i - NX) / 18))
@@ -129,7 +136,7 @@ def end_frames(p, n):
 def source(p):
     if p['src'].lower().endswith(('.mp4', '.mov')):
         cap = cv2.VideoCapture(p['src']); cap.set(cv2.CAP_PROP_POS_MSEC, p.get('ss', 0) * 1000); fr = []
-        for _ in range(int(p['dur'] * FPS) + 2):
+        for _ in range(int(min(p['dur'], p.get('len', 99)) * FPS) + 2):
             ok, f = cap.read()
             if not ok: break
             if p.get('rot') == 90: f = cv2.rotate(f, cv2.ROTATE_90_CLOCKWISE)
@@ -146,20 +153,27 @@ def media_frames(p, n):
         ch = min(h, w * H / W) / z; cw = ch * W / H; x0 = (w - cw) * cx; y0 = (h - ch) / 2
         M = np.float32([[W / cw, 0, -x0 * W / cw], [0, H / ch, -y0 * H / ch]])
         f = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if W / cw < 1 else cv2.INTER_CUBIC).astype(np.float32) * (1 - dim)
-        out_t = ease((n - 1 - NX - i) / 8)
+        out_t = ease((n - 1 - NX - i) / 14)
         if kind in ('edito', 'chapter', 'plain', 'label'): f = comp(f, HEAD, min(ease((i - NX) / 10), out_t))
         if kind == 'edito':
             for j, lay in enumerate(layers):
-                f = comp(f, lay, min(ease((i - NX - j * 9) / 12), out_t))
+                f = comp(f, lay, min(ease((i - NX - j * 14) / 18), out_t))
         else:
-            for lay in layers: f = comp(f, lay, min(ease((i - NX) / 12), out_t))
+            for lay in layers: f = comp(f, lay, min(ease((i - NX) / 18), out_t))
         yield f
 
 plans = cfg['plans']
 total = sum(p['dur'] for p in plans) - XF * (len(plans) - 1)
-ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-    '-i', cfg['music'], '-filter_complex', f'[1:a]atrim=0:{total + 0.4},afade=t=in:d=0.8,afade=t=out:st={total - 2.2}:d=2.5[a]',
-    '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-maxrate', '12M', '-bufsize', '24M',
+starts = []; t0 = 0
+for p in plans: starts.append(t0); t0 += p['dur'] - XF
+ins = ['-i', cfg['music']]; fc = [f"[1:a]volume={cfg.get('music_vol', 1.0)},atrim=0:{total + 0.4},afade=t=in:d=0.8,afade=t=out:st={total - 3.5}:d=3.8[m]"]; mix = ['[m]']; k = 2
+for p, st in zip(plans, starts):
+    if p.get('sound'):
+        ins += ['-ss', str(p.get('ss', 0)), '-t', str(p['dur']), '-i', p['src']]
+        ms = int(st * 1000); fc.append(f"[{k}:a]volume={p['sound']},afade=t=in:d=0.6,afade=t=out:st={p['dur'] - 1.0}:d=1.0,adelay={ms}|{ms}[s{k}]"); mix.append(f'[s{k}]'); k += 1
+fc.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first[a]')
+ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-'] + ins +
+    ['-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-maxrate', '12M', '-bufsize', '24M',
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 def put(f): ff.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
 tail = []; lastf = None
