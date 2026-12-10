@@ -1,0 +1,74 @@
+{
+ "header": "COULEURS DE MARRAKECH",
+ "music": "music.wav",
+ "credit": "Photos Sofia Kostrikis",
+ "plans": [
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/01-couleurs-epices.jpg",
+   "dur": 3.2,
+   "text": "Couleurs de Marrakech",
+   "title": true,
+   "cx": 0.5
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/02-couleurs-epices-bleu.jpg",
+   "dur": 3.0,
+   "text": "Le bleu de l'indigo, le rose des boutons de rose",
+   "title": false,
+   "cx": 0.5
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/03-couleurs-plateaux-tresses.jpg",
+   "dur": 3.0,
+   "text": "Dans les souks,|la couleur se vend|au poids et au mètre",
+   "title": false,
+   "cx": 0.5
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/04-art-teinturier-cuves.jpg",
+   "dur": 2.4,
+   "text": "La laine teinte",
+   "title": false,
+   "cx": 0.35
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/05-couleurs-tapis-velo.jpg",
+   "dur": 2.4,
+   "text": "Les tapis",
+   "title": false,
+   "cx": 0.62
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/06-couleurs-rue-enseignes.jpg",
+   "dur": 2.4,
+   "text": "La rue",
+   "title": false,
+   "cx": 0.3
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/07-couleurs-ceramiques-pave.jpg",
+   "dur": 2.4,
+   "text": "Les céramiques",
+   "title": false,
+   "cx": 0.6
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/08-riad-cour-fontaine.jpg",
+   "dur": 2.8,
+   "text": "Derrière la porte, la lumière change",
+   "title": false,
+   "cx": 0.5
+  },
+  {
+   "src": "src/Reel-Couleurs-de-Marrakech/09-riad-zellige-sous-eau.jpg",
+   "dur": 2.6,
+   "text": "Zellige, chaux, terre cuite",
+   "title": false,
+   "cx": 0.5
+  }
+ ],
+ "end": {
+  "src": "src/Reel-Couleurs-de-Marrakech/10-riad-bananier-bassin.jpg",
+  "dur": 3.6
+ }
+}

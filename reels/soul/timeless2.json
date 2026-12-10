@@ -1,0 +1,148 @@
+{
+ "series": "Timeless Materials",
+ "header": "THE SOUL OF MARRAKECH",
+ "header_sub": "TIMELESS MATERIALS",
+ "end_title": "Timeless Materials",
+ "sign": "MARRAKECH, DEPUIS 2001",
+ "music": "golden-sand.mp3",
+ "music_vol": 0.7,
+ "credit": "Photographies et vidéos : Sofia Kostrikis",
+ "xf": 1.0,
+ "scale": 1.32,
+ "plans": [
+  {
+   "kind": "map",
+   "dur": 3.4,
+   "top": "THE SOUL OF MARRAKECH",
+   "text": "Les matières",
+   "list": "TERRE · CHAUX|BOIS · PIERRE"
+  },
+  {
+   "kind": "title",
+   "src": "/home/claude/budgetv2/reels/craftsmanship-artisan-au-travail.mp4",
+   "ss": 5.6,
+   "dur": 4.8,
+   "big": "Timeless Materials",
+   "text": "Les matières intemporelles",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.3,
+   "sound": 1.0
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/budgetv2/reels/vivre-en-riad-hd.mp4",
+   "ss": 20.3,
+   "dur": 3.4,
+   "text": "La terre.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.25
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/budgetv2/reels/craftsmanship-artisan-au-travail.mp4",
+   "ss": 40.2,
+   "dur": 3.4,
+   "text": "La chaux.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.25
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/budgetv2/reels/vivre-en-riad-hd.mp4",
+   "ss": 44.6,
+   "dur": 3.4,
+   "text": "Le bois.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.25
+  },
+  {
+   "kind": "edito",
+   "src": "src/Reel-Couleurs-de-Marrakech/07-couleurs-ceramiques-pave.jpg",
+   "cx": 0.05,
+   "dur": 3.4,
+   "text": "La pierre.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.3
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/budgetv2/reels/vivre-en-riad-hd.mp4",
+   "ss": 14.3,
+   "dur": 4.4,
+   "text": "Des matières|que la nature nous offre.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.25
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/budgetv2/reels/craftsmanship-artisan-au-travail.mp4",
+   "ss": 16.0,
+   "dur": 3.4,
+   "text": "Des gestes|que le temps nous transmet.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.28,
+   "len": 1.85
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/budgetv2/reels/vivre-en-riad-hd.mp4",
+   "ss": 33.2,
+   "dur": 4.2,
+   "text": "La main de l'artisan|leur donne une âme.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.28
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/budgetv2/reels/vivre-en-riad-hd.mp4",
+   "ss": 26.2,
+   "dur": 4.2,
+   "text": "L'architecture|leur offre une nouvelle vie.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.28
+  },
+  {
+   "kind": "edito",
+   "src": "src/Reel-Couleurs-de-Marrakech/10-riad-bananier-bassin.jpg",
+   "dur": 4.8,
+   "text": "Les époques changent.|Les belles matières demeurent.",
+   "z": [
+    1.0,
+    1.035
+   ],
+   "dim": 0.3
+  },
+  {
+   "kind": "endcard",
+   "dur": 5.8,
+   "text": "Les matières intemporelles"
+  }
+ ]
+}

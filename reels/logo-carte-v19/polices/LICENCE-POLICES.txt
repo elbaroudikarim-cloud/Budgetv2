@@ -1,0 +1,4 @@
+Polices utilisées : Fraunces (Regular) et Jost (Light, Regular).
+Les deux sont publiées sous licence SIL Open Font License 1.1 (OFL) : usage commercial et impression autorisés.
+Sources : https://fonts.google.com/specimen/Fraunces · https://fonts.google.com/specimen/Jost
+Les PDF d'impression contiennent déjà ces polices ; une version « polices vectorisées » est aussi fournie.
