@@ -1,0 +1,2 @@
+# Liste arret des publications programmees
+# Une reference par ligne (bien vendu ou retire), ou une date AAAA-MM-JJ, ou TOUT pour tout bloquer.
