@@ -1,0 +1,80 @@
+{
+ "series": "Marrakech en fête",
+ "header": "IMMOBILIER INTERNATIONAL",
+ "header_sub": "MARRAKECH EN FÊTE",
+ "end_title": "Marrakech en fête",
+ "sign": "MARRAKECH, DEPUIS 2001",
+ "music": "/home/claude/fetes/music.wav",
+ "music_vol": 1.0,
+ "scale": 1.32,
+ "plans": [
+  {
+   "kind": "map",
+   "dur": 2.8,
+   "top": "MARRAKECH EN FÊTE",
+   "text": "Décembre",
+   "list": "MÉDINA · PALACES · RIADS"
+  },
+  {
+   "kind": "title",
+   "src": "/home/claude/fetes/src/plafond.jpg",
+   "dur": 3.6,
+   "big": "Marrakech en fête",
+   "text": "L'art de vivre en décembre",
+   "z": [
+    1.02,
+    1.1
+   ],
+   "dim": 0.42
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/colours/src/w1.mp4",
+   "dur": 3.9,
+   "z": [
+    1,
+    1.02
+   ],
+   "dim": 0.32,
+   "text": "La Mamounia|illumine ses jardins."
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/fetes/src/lanterne.jpg",
+   "dur": 4.4,
+   "z": [
+    1.0,
+    1.08
+   ],
+   "dim": 0.36,
+   "text": "Le Royal Mansour|devient une forêt|enchantée."
+  },
+  {
+   "kind": "plain",
+   "src": "/home/claude/colours/src/riad-cour-fontaine.jpg",
+   "dur": 3.0,
+   "cx": 0.5,
+   "z": [
+    1.0,
+    1.06
+   ],
+   "dim": 0.12
+  },
+  {
+   "kind": "edito",
+   "src": "/home/claude/fetes/src/couloir.jpg",
+   "dur": 4.6,
+   "z": [
+    1.0,
+    1.08
+   ],
+   "dim": 0.34,
+   "text": "Et le soir,|on rentre chez soi,|dans la médina."
+  },
+  {
+   "kind": "endcard",
+   "dur": 4.8,
+   "text": "Habiter à Marrakech"
+  }
+ ]
+}
